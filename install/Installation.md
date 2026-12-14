@@ -4,9 +4,9 @@ Module: RollingCalendar/install/Installation.md
 Purpose: 7-phase installation and servicing runbook for the RollingCalendar tool.
 Path: RollingCalendar/install/Installation.md
 Authors: rgbig, Workspace_AI Governance
-Version: 1.1.1
+Version: 1.1.2
 Status: Authoritative Standard
-Date: 2026-09-30
+Date: 2026-12-14
 
 ---
 
@@ -26,7 +26,7 @@ No third-party modules or NuGet packages are required.
 ## Phase 2 — Target Destination Layout
 
 ```
-D:\Git_Repositories\RollingCalendar\     <- repository root
+RollingCalendar\     <- repository root
 ├── Invoke-RollingCalendar.ps1           <- operator entrypoint
 ├── .gitignore
 ├── README.md
@@ -63,7 +63,7 @@ if ($PSVersionTable.PSVersion.Major -lt 7) {
 
 ```powershell
 # If cloning from remote
-git clone <remote-url> D:\Git_Repositories\RollingCalendar
+git clone <remote-url> RollingCalendar
 
 # If already present, no action required
 ```
@@ -77,7 +77,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 ### 4.3 First Run — ICS URL Registration
 
 ```powershell
-cd D:\Git_Repositories\RollingCalendar
+cd RollingCalendar
 .\Invoke-RollingCalendar.ps1
 ```
 
@@ -117,7 +117,7 @@ Get-ChildItem C:\Temp\Calendar_*.pdf | Select-Object Name, LastWriteTime
 
 ## Phase 6 — Ongoing Servicing & Update Runbook
 
-1. Pull latest changes: `git -C D:\Git_Repositories\RollingCalendar pull`
+1. Pull latest changes: `git -C RollingCalendar pull`
 2. Re-run the script to verify output: `.\Invoke-RollingCalendar.ps1`
 3. If the Outlook ICS URL changes: `.\Invoke-RollingCalendar.ps1 -ResetUrl`
 4. To update the Task Scheduler job (new time or frequency):
@@ -138,5 +138,5 @@ Unregister-ScheduledTask -TaskName 'Outlook-RollingCalendar-Export' -Confirm:$fa
 Remove-ItemProperty -Path HKCU:\Environment -Name OUTLOOK_ROLLING_CALENDAR_ICS_URL -ErrorAction SilentlyContinue
 
 # Remove repository directory
-Remove-Item -Path D:\Git_Repositories\RollingCalendar -Recurse -Force
+Remove-Item -Path RollingCalendar -Recurse -Force
 ```

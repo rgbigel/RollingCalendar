@@ -4,9 +4,9 @@ Module: RollingCalendar/docs/Implementation.md
 Purpose: Code blueprint, script inventory, parameter signatures, and constituent manifest for the RollingCalendar tool.
 Path: RollingCalendar/docs/Implementation.md
 Authors: rgbig, Workspace_AI Governance
-Version: 1.1.1
+Version: 1.1.2
 Status: Authoritative Standard
-Date: 2026-09-30
+Date: 2026-12-21 14:19:55
 
 ---
 
@@ -31,6 +31,7 @@ Date: 2026-09-30
 | `-Time` | `string` | `'0'` | Scheduler time (`HH:mm`, `HHmm`, `yyyyMMdd_HHmm`, or `yyyyMMdd_HHmmss`). `'0'` = immediate export only. |
 | `-Frequency` | `ValidateSet` | `'4w'` | Grid span: `1w`, `2w`, `3w`, `4w`. Also controls scheduler interval. |
 | `-OutputDir` / `-o` | `string` | `C:\Temp` | Target directory for generated PDF and temp HTML. |
+| `-Culture` / `-Locale` | `string` | `'de-DE'` | .NET culture of the month names and date output (e.g. `en-US`); an unknown culture name stops with an error (CRP-211). |
 | `-NoShow` | `switch` | off | Suppresses the default behavior of opening the generated PDF after rendering. |
 | `-SendToPrinter` | `switch` | off | Sends PDF to Windows default printer after rendering. |
 | `-ResetUrl` | `switch` | off | Forces re-prompt and re-persistence of the ICS URL. |
